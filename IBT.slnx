@@ -1,0 +1,9 @@
+<Solution>
+  <folder Name="/src/">
+    <Project Path="src/IBT.API/IBT.API.csproj" />
+    <Project Path="src/IBT.Application/IBT.Application.csproj" />
+    <Project Path="src/IBT.Data/IBT.Data.csproj" />
+    <Project Path="src/IBT.Domain/IBT.Domain.csproj" />
+    <Project Path="src/IBT.Infrastructure/IBT.Infrastructure.csproj" />
+  </folder>
+</Solution>

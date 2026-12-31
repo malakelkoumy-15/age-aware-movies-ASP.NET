@@ -1,0 +1,22 @@
+bin/
+obj/
+node_modules/
+*.db
+dist/
+*.db-shm
+*.db-wal
+.venv/
+__pycache__/
+# Original MovieLens data: the licence does not allow sharing it
+ml-1m*
+ml-20m*
+*.dat
+# Local settings that could hold keys
+.env
+.env.local
+.ipynb_checkpoints/
+# Made from MovieLens data by recommender/build_data.py
+movielens-data/
+recommender/model.pkl.gz
+recommender/item_ratings.csv
+import-data/movies.json

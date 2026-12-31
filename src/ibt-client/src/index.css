@@ -1,0 +1,3 @@
+/* Headings, lists and buttons are styled in styles.css, so the Tailwind reset (base) is left out. */
+@tailwind components;
+@tailwind utilities;
