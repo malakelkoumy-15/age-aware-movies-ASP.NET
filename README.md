@@ -13,6 +13,8 @@ Viewers rate a few films with 👍 or 👎. A trained model scores all 2,810 fil
 
 TV ratings are treated in the same way. Under 18, films without an age rating are hidden.
 
+These are the numbers of the thesis. If you build the film list yourself, they can differ by a few films, because the age ratings on Wikidata and TMDb change over time.
+
 ## Start the app
 
 The commands are for PowerShell on Windows. Run them in the main folder of this project (the one with this README) unless the text says otherwise.
@@ -20,6 +22,18 @@ The commands are for PowerShell on Windows. Run them in the main folder of this 
 ### Once per computer
 
 You need the .NET 8 SDK, Python 3.12 and Node.js. The app was tested with Node.js 24.
+
+First download the project. With Git:
+
+```powershell
+git clone https://github.com/malakelkoumy-15/age-aware-movies-ASP.NET.git
+```
+
+```powershell
+cd age-aware-movies-ASP.NET
+```
+
+Without Git: on the GitHub page, press **Code → Download ZIP**, unpack it, and open PowerShell in the folder that contains this README.
 
 1. Install the packages for the recommender:
 
@@ -34,8 +48,10 @@ You need the .NET 8 SDK, Python 3.12 and Node.js. The app was tested with Node.j
 2. Install the packages for the website:
 
    ```powershell
-   npm ci --prefix src\ibt-client
+   npm.cmd ci --prefix src\ibt-client
    ```
+
+   Type `npm.cmd`, not `npm`: with the default Windows settings, PowerShell blocks `npm`.
 
 3. Create the key that signs logins:
 
@@ -43,11 +59,13 @@ You need the .NET 8 SDK, Python 3.12 and Node.js. The app was tested with Node.j
    node tools/create-login-key.mjs
    ```
 
-4. Save a TMDb key. It is free: make an account at themoviedb.org and look under **Settings → API**. The next step needs it to look up age ratings, and the website uses it for posters.
+4. Save a TMDb key. The next step needs it to look up age ratings, and the website uses it for posters. It is free: make an account at [themoviedb.org](https://www.themoviedb.org/), open **Settings → API** and request a key. TMDb then shows an **API Key** and a longer **API Read Access Token**. Either one works.
 
    ```powershell
    node tools/save-tmdb-key.mjs
    ```
+
+   Paste the key when it asks, and press Enter. Only dots are shown. The script checks the key with TMDb before it saves it.
 
 5. Build the trained model and the film list. They are not in this repository, because they are made from MovieLens data (see [The MovieLens data](#the-movielens-data)).
 
@@ -55,7 +73,7 @@ You need the .NET 8 SDK, Python 3.12 and Node.js. The app was tested with Node.j
    .\recommender\.venv\Scripts\python.exe recommender\build_data.py
    ```
 
-   This downloads about 7 MB and looks up the age ratings on Wikidata and TMDb. If it stops halfway, run it again: it continues where it stopped. It should end with `Done`.
+   This downloads about 7 MB and looks up the age ratings on Wikidata and TMDb. It takes about 10 minutes, and it can be quiet for a minute at a time. If it stops halfway, run it again: it continues where it stopped. It should end with `Done`.
 
 6. Create the database and import the films:
 
@@ -63,7 +81,7 @@ You need the .NET 8 SDK, Python 3.12 and Node.js. The app was tested with Node.j
    dotnet run --project src\IBT.API --launch-profile IBT.API -- --import ..\..\import-data
    ```
 
-   It should print `2810 in database`. The path starts with `..\..` because the API runs inside `src\IBT.API`.
+   This prints thousands of lines. Near the end, it should say `2810 in database`. The path starts with `..\..` because the API runs inside `src\IBT.API`.
 
 Both keys are stored in your Windows user profile, not in the project, so they cannot end up in Git.
 
@@ -86,7 +104,7 @@ The app has three parts. Start each one in its own terminal and leave it open. P
 3. The website:
 
    ```powershell
-   npm run dev --prefix src\ibt-client
+   npm.cmd run dev --prefix src\ibt-client
    ```
 
 Then open http://localhost:3000 and create an account. There are no passwords: you log in with a link. No emails are sent, so **the link appears in the API's terminal**. It works once, for 15 minutes.
@@ -95,11 +113,15 @@ Then open http://localhost:3000 and create an account. There are no passwords: y
 
 | Message | What to do |
 |---|---|
+| `running scripts is disabled on this system` | Type `npm.cmd` instead of `npm`. |
 | `Jwt:Secret is missing` | Create the login key (step 3 above). |
 | `The recommender is not running` | Start the recommender. |
+| `No TMDb key found` | Save a TMDb key (step 4 above). |
 | `No such file or directory: ... model.pkl.gz`, or `Import file not found` | Build the model and the film list (step 5 above). |
 | The website finds no films | Import the films (step 6 above). |
 | Port 3000, 5001 or 8001 is already in use | The program is probably still running in another terminal. |
+| `warning NU1603` | Harmless, you can ignore it. .NET uses a slightly newer version of two packages, and the app works with it. |
+| `The ASP.NET Core developer certificate is not trusted` | Harmless, you can ignore it. The website does not use this certificate. |
 
 ## How it is built
 
@@ -195,7 +217,7 @@ The app needs three files that are made from this data. `build_data.py` makes th
 
 They are listed in `.gitignore`, together with the downloads in `movielens-data`. Do not add them to Git.
 
-Wikidata and TMDb change over time, so a few age ratings can differ from those in the thesis. The numbers in the table at the top can then differ slightly too.
+Wikidata and TMDb change over time, so a few age ratings can differ from those in the thesis.
 
 ## Testing
 
